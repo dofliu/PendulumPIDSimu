@@ -1,26 +1,40 @@
 {
-  "name": "倒單擺-pid-模擬器",
+  "name": "control-lab",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit"
+    "start": "node server/start.mjs",
+    "teacher": "node server/teacher.mjs",
+    "lint": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts server/*.test.mjs",
+    "offline": "node scripts/offline.mjs",
+    "test:e2e": "node --test tests/e2e.mjs",
+    "test:offline": "node --test tests/offline.mjs",
+    "build:site": "node scripts/hosted.mjs",
+    "test:roles": "node --test tests/roles.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
     "katex": "^0.16.45",
+    "lucide-react": "^0.545.0",
+    "qrcode.react": "^4.2.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-katex": "^3.1.0",
-    "recharts": "^2.15.3"
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@types/katex": "^0.16.8",
-    "@types/node": "^22.14.0",
-    "@types/react-katex": "^3.0.4",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "playwright": "^1.56.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
   }

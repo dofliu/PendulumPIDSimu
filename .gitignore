@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.data/
+.env
+.env.*
+offline/
+
+site-build/
